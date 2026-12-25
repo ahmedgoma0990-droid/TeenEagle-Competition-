@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeenEagle English Olympiad 2026 | Ajyal Al Marefaah International School</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1c35;
+  --navy-2:#1a2d4d;
+  --navy-3:#243b5f;
+  --copper:#b67656;
+  --copper-2:#c98a67;
+  --copper-3:#e0b394;
+  --copper-pale:#f5ebe3;
+  --cream:#faf7f2;
+  --cream-2:#f2ede4;
+  --charcoal:#1f2937;
+  --gray:#6b7280;
+  --gray-light:#9ca3af;
+  --line:#e5e0d8;
+  --green:#1f6f54;
+  --red:#b23a48;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Poppins',Arial,sans-serif;
+  background:var(--cream);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(182,118,86,.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(15,28,53,.05) 0%, transparent 45%);
+  color:var(--charcoal);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ====== WATERMARK ====== */
+.watermark{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-repeat:no-repeat;background-position:center;
+  background-size:48%;opacity:.055;
+}
+
+/* ====== TOP PROGRESS ====== */
+.top-progress{
+  position:fixed;top:0;left:0;right:0;height:4px;
+  background:rgba(15,28,53,.08);z-index:9999;
+}
+.top-progress > div{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--copper),var(--copper-3));
+  transition:width .6s cubic-bezier(.4,0,.2,1);
+}
+
+/* ====== STAGE ====== */
+.stage{
+  min-height:100vh;display:none;
+  padding:74px 15px 120px;position:relative;z-index:1;
+}
+.stage.active{display:block;animation:stageIn .55s cubic-bezier(.16,1,.3,1);}
+@keyframes stageIn{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ====== SECTION TITLES ====== */
+.sec-title{
+  text-align:center;margin-bottom:38px;
+}
+.sec-title .kicker{
+  display:inline-block;font-size:.72rem;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--copper);margin-bottom:10px;
+}
+.sec-title h2{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;font-size:clamp(1.8rem,4.5vw,2.6rem);
+  color:var(--navy);margin:0 0 8px;line-height:1.15;
+  letter-spacing:-.5px;
+}
+.sec-title p{
+  color:var(--gray);font-size:.95rem;margin:0;
+  max-width:520px;margin-left:auto;margin-right:auto;
+}
+.sec-title .rule{
+  width:46px;height:2px;background:var(--copper);
+  margin:14px auto 0;border-radius:2px;
+}
+
+/* ====== HERO ====== */
+.hero{
+  background:
+    linear-gradient(135deg, rgba(15,28,53,.97) 0%, rgba(26,45,77,.97) 55%, rgba(36,59,95,.97) 100%);
+  color:#fff;border-radius:6px;padding:52px 30px 44px;
+  text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 24px 60px rgba(15,28,53,.35);
+  border:1px solid rgba(182,118,86,.35);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:36px 36px;
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg, transparent, var(--copper), transparent);
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;font-size:clamp(1.9rem,5vw,3.1rem);
+  position:relative;margin:0 0 6px;letter-spacing:-.5px;
+  line-height:1.1;
+}
+.hero .hero-sub{
+  position:relative;font-size:.98rem;color:var(--copper-3);
+  letter-spacing:.3px;margin:0;
+}
+.hero .eyebrow{
+  position:relative;display:inline-block;
+  font-size:.7rem;font-weight:700;letter-spacing:2.5px;
+  color:var(--copper-3);text-transform:uppercase;
+  padding:6px 14px;border:1px solid rgba(182,118,86,.5);
+  border-radius:2px;margin-bottom:18px;
+}
+
+/* ====== SCHOOL HEADER ====== */
+.school-head{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  background:rgba(255,255,255,.06);
+  padding:12px 24px;border-radius:6px;
+  margin-bottom:22px;position:relative;
+  border:1px solid rgba(182,118,86,.35);
+  backdrop-filter:blur(10px);
+}
+.school-head .crest{
+  width:52px;height:52px;flex-shrink:0;
+  filter:drop-shadow(0 4px 12px rgba(182,118,86,.35));
+}
+.school-head .school-name{
+  font-weight:600;font-size:.95rem;line-height:1.25;
+  text-align:left;color:#fff;letter-spacing:.5px;
+}
+.school-head .school-name .ar{
+  display:block;font-family:'Cairo',sans-serif;font-weight:500;
+  font-size:.75rem;color:var(--copper-3);direction:rtl;margin-top:2px;
+}
+.school-head .school-name .est{
+  display:block;font-weight:500;font-size:.62rem;
+  color:rgba(255,255,255,.55);letter-spacing:1.8px;margin-top:3px;
+}
+
+/* ====== KID ====== */
+.kid-wrap{display:flex;flex-direction:column;align-items:center;margin:34px auto 10px;position:relative;}
+.kid{
+  font-size:104px;line-height:1;
+  filter:drop-shadow(0 12px 24px rgba(15,28,53,.18));
+  animation:kidBounce 2.4s ease-in-out infinite;
+  cursor:pointer;transition:transform .3s;
+}
+.kid:hover{transform:scale(1.12) rotate(4deg);}
+@keyframes kidBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.speech{
+  background:#fff;border-radius:6px;padding:18px 26px;
+  box-shadow:0 12px 34px rgba(15,28,53,.09);
+  font-weight:500;font-size:1rem;color:var(--charcoal);
+  max-width:560px;text-align:center;position:relative;margin-top:16px;
+  border:1px solid var(--line);
+  border-left:3px solid var(--copper);
+  min-height:78px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.18rem;
+  line-height:1.5;
+}
+
+/* ====== CARDS ====== */
+.card-soft{
+  background:#fff;border-radius:6px;padding:26px 24px;height:100%;
+  border:1px solid var(--line);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  position:relative;
+}
+.card-soft:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(15,28,53,.08);
+  border-color:var(--copper-3);
+}
+.card-soft h5{
+  font-weight:700;margin-bottom:10px;
+  color:var(--navy);font-size:1rem;letter-spacing:.2px;
+}
+.card-soft p{color:var(--gray);font-size:.9rem;line-height:1.65;margin:0}
+.card-soft .icon-big{font-size:48px;line-height:1;margin-bottom:8px}
+
+/* ====== JOURNEY MAP ====== */
+.journey-map{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  position:relative;margin:44px 0 24px;padding:0 6px;
+}
+.journey-map::before{
+  content:"";position:absolute;top:26px;left:10%;right:10%;
+  height:2px;background:var(--line);z-index:0;
+}
+.j-node{
+  text-align:center;position:relative;z-index:1;flex:1;
+  font-size:10.5px;font-weight:700;color:var(--gray);
+  letter-spacing:.4px;text-transform:uppercase;
+  transition:transform .3s;
+}
+.j-node .j-dot{
+  width:54px;height:54px;border-radius:50%;background:#fff;
+  border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 10px;font-size:22px;
+  transition:all .4s;position:relative;
+}
+.j-node.on .j-dot{
+  background:var(--copper);border-color:var(--copper);
+  transform:scale(1.08);
+  box-shadow:0 0 0 6px rgba(182,118,86,.18);
+}
+.j-node.on{color:var(--copper)}
+.j-node.done .j-dot{
+  background:var(--navy);border-color:var(--navy);color:#fff;
+}
+.j-node.done{color:var(--navy)}
+
+/* ====== CATEGORY CARDS ====== */
+.cat-card{
+  background:#fff;border-radius:6px;overflow:hidden;
+  border:1px solid var(--line);cursor:pointer;
+  transition:all .35s;height:100%;
+  position:relative;
+}
+.cat-card:hover,.cat-card.sel{
+  border-color:var(--copper);
+  transform:translateY(-6px);
+  box-shadow:0 20px 45px rgba(182,118,86,.18);
+}
+.cat-card .cat-img{
+  height:150px;background-size:cover;background-position:center;
+  position:relative;
+}
+.cat-card .cat-img::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(15,28,53,.75),transparent 55%);
+}
+.cat-card .cat-tier{
+  position:absolute;top:14px;left:14px;
+  background:rgba(255,255,255,.92);color:var(--navy);
+  font-weight:800;font-size:.65rem;letter-spacing:1.5px;
+  padding:5px 12px;border-radius:2px;
+  text-transform:uppercase;z-index:2;
+}
+.cat-card .cat-body{padding:20px 22px 22px}
+.cat-card h6{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;font-size:1.15rem;color:var(--navy);
+  margin:0 0 4px;letter-spacing:-.2px;
+}
+.cat-card .years{
+  font-size:.75rem;color:var(--copper);font-weight:600;
+  letter-spacing:.5px;margin-bottom:12px;
+}
+.cat-card .meta-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-top:1px solid var(--line);
+  font-size:.85rem;color:var(--gray);
+}
+.cat-card .meta-row .lbl{
+  font-size:.65rem;font-weight:700;letter-spacing:1.2px;
+  color:var(--copper);text-transform:uppercase;
+  min-width:44px;
+}
+.cat-card .meta-row .val{
+  color:var(--charcoal);font-weight:500;
+}
+
+/* ====== BARS ====== */
+.bar{
+  height:38px;border-radius:3px;background:var(--cream-2);
+  overflow:hidden;margin:10px 0;position:relative;
+  border:1px solid var(--line);
+}
+.bar > div{
+  height:100%;color:#fff;font-weight:600;font-size:.78rem;
+  padding:10px 16px;white-space:nowrap;
+  display:flex;align-items:center;
+  transition:width 1.2s cubic-bezier(.16,1,.3,1);
+}
+
+/* ====== MINI QUIZ ====== */
+.quiz-opt{
+  display:block;width:100%;text-align:left;
+  background:#fff;border:1px solid var(--line);
+  border-radius:4px;padding:14px 18px;margin-bottom:8px;
+  font-weight:500;font-size:.92rem;color:var(--charcoal);
+  cursor:pointer;transition:all .2s;
+  font-family:inherit;
+}
+.quiz-opt:hover:not(:disabled){
+  border-color:var(--copper);background:var(--copper-pale);
+}
+.quiz-opt:disabled{cursor:default;opacity:.85}
+.quiz-opt.correct{
+  border-color:var(--green);background:#e8f3ee;color:var(--green);
+  font-weight:600;
+}
+.quiz-opt.wrong{
+  border-color:var(--red);background:#fbe9eb;color:var(--red);
+}
+.quiz-feedback{
+  font-weight:600;font-size:.88rem;margin-top:12px;min-height:22px;
+}
+
+/* ====== FAQ ====== */
+.faq-item{
+  background:#fff;border-radius:4px;margin-bottom:10px;
+  overflow:hidden;border:1px solid var(--line);
+  transition:border-color .3s;
+}
+.faq-item.open{border-color:var(--copper)}
+.faq-q{
+  padding:18px 22px;font-weight:600;font-size:.93rem;
+  cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;transition:background .2s;color:var(--navy);
+}
+.faq-q:hover{background:var(--cream)}
+.faq-q .plus{
+  font-size:1.3rem;font-weight:300;color:var(--copper);
+  transition:transform .3s;line-height:1;
+}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease,padding .3s;
+  padding:0 22px;color:var(--gray);font-size:.88rem;line-height:1.7;
+}
+.faq-item.open .faq-a{max-height:320px;padding:0 22px 20px;}
+
+/* ====== BUTTONS ====== */
+.btn-glow{
+  border-radius:3px;padding:14px 38px;font-weight:700;
+  border:none;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+  font-size:.9rem;letter-spacing:1.2px;text-transform:uppercase;
+  font-family:inherit;
+}
+.btn-glow:hover{transform:translateY(-2px)}
+.btn-navy{
+  background:var(--navy);color:#fff;
+  box-shadow:0 8px 24px rgba(15,28,53,.28);
+}
+.btn-navy:hover{background:var(--navy-2);color:#fff;box-shadow:0 12px 32px rgba(15,28,53,.35)}
+.btn-copper{
+  background:var(--copper);color:#fff;
+  box-shadow:0 8px 24px rgba(182,118,86,.32);
+}
+.btn-copper:hover{background:var(--copper-2);color:#fff;box-shadow:0 12px 32px rgba(182,118,86,.42)}
+
+/* ====== RESOURCE BUTTONS ====== */
+.resource-btn{
+  display:flex;align-items:center;gap:20px;
+  background:#fff;border-radius:4px;padding:22px 26px;
+  border:1px solid var(--line);
+  text-decoration:none;color:var(--charcoal);
+  transition:all .3s;margin-bottom:14px;
+  position:relative;overflow:hidden;
+}
+.resource-btn::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--copper);transform:scaleY(0);
+  transform-origin:center;transition:transform .3s;
+}
+.resource-btn:hover{
+  border-color:var(--copper);
+  transform:translateX(4px);
+  box-shadow:0 12px 30px rgba(182,118,86,.14);
+  text-decoration:none;color:var(--charcoal);
+}
+.resource-btn:hover::before{transform:scaleY(1)}
+.resource-btn .res-icon{
+  width:56px;height:56px;border-radius:4px;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;
+  color:var(--copper-3);
+  border:1px solid rgba(182,118,86,.4);
+}
+.resource-btn .res-text{flex:1}
+.resource-btn .res-text h5{
+  margin:0 0 3px;font-weight:700;font-size:1rem;
+  color:var(--navy);letter-spacing:.2px;
+}
+.resource-btn .res-text p{
+  margin:0;font-size:.8rem;color:var(--gray);
+  line-height:1.5;
+}
+.resource-btn .res-arrow{
+  font-size:1.2rem;color:var(--copper);font-weight:700;
+  transition:transform .3s;flex-shrink:0;
+}
+.resource-btn:hover .res-arrow{transform:translateX(6px)}
+
+/* ====== CHAMPION ====== */
+.champion-box{
+  background:linear-gradient(135deg,#1a2d4d 0%, #0f1c35 100%);
+  border-radius:6px;padding:48px 30px;text-align:center;
+  margin-top:24px;position:relative;overflow:hidden;
+  border:1px solid rgba(182,118,86,.4);
+  box-shadow:0 24px 60px rgba(15,28,53,.32);
+}
+.champion-box::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 30%, rgba(182,118,86,.22), transparent 65%);
+  animation:champGlow 3s ease-in-out infinite alternate;
+}
+@keyframes champGlow{to{opacity:.55}}
+.champion-box::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg, transparent, var(--copper), transparent);
+}
+.cup{
+  font-size:120px;display:inline-block;
+  transition:transform .9s cubic-bezier(.34,1.56,.64,1);
+  transform-origin:bottom center;position:relative;
+  filter:drop-shadow(0 12px 30px rgba(182,118,86,.5));
+}
+.cup.lift{transform:translateY(-42px) scale(1.3) rotate(-6deg);}
+.champion-box h2{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;font-size:2rem;color:#fff;
+  position:relative;margin:8px 0 10px;letter-spacing:-.3px;
+}
+.champion-box p{
+  position:relative;color:rgba(255,255,255,.78);
+  font-size:.92rem;line-height:1.6;max-width:460px;
+  margin:0 auto 22px;
+}
+
+/* ====== CONFETTI ====== */
+.confetti{
+  position:fixed;width:10px;height:10px;top:-20px;z-index:99999;
+  border-radius:1px;pointer-events:none;
+}
+
+/* ====== NAV ====== */
+.nav-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(250,247,242,.94);backdrop-filter:blur(16px);
+  padding:14px 22px;display:flex;justify-content:space-between;
+  align-items:center;
+  box-shadow:0 -1px 0 var(--line), 0 -8px 24px rgba(15,28,53,.06);
+  z-index:999;
+}
+.nav-bar .btn{
+  border-radius:3px;padding:10px 26px;font-weight:700;
+  font-size:.82rem;letter-spacing:1px;text-transform:uppercase;
+  font-family:inherit;
+}
+.nav-bar .btn-outline-secondary{
+  border:1px solid var(--line);color:var(--gray);background:#fff;
+}
+.nav-bar .btn-outline-secondary:hover{
+  border-color:var(--navy);color:var(--navy);background:#fff;
+}
+.nav-bar .btn-primary{
+  background:var(--navy);border-color:var(--navy);
+}
+.nav-bar .btn-primary:hover{
+  background:var(--navy-2);border-color:var(--navy-2);
+}
+
+/* ====== FOOTER SIGNATURE ====== */
+.footer-block{margin-top:42px;text-align:center;padding:20px 14px 8px;}
+.footer-card{
+  display:inline-block;background:#fff;
+  border-radius:4px;padding:16px 32px;
+  box-shadow:0 8px 26px rgba(15,28,53,.07);
+  border:1px solid var(--line);
+  position:relative;
+}
+.footer-card::before{
+  content:"";position:absolute;top:0;left:20%;right:20%;
+  height:2px;background:var(--copper);
+}
+.footer-card .prepared{
+  font-size:.85rem;font-weight:600;color:var(--charcoal);
+  letter-spacing:.3px;font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-style:italic;
+}
+.footer-card .dept{
+  font-size:.7rem;font-weight:700;color:var(--copper);
+  margin-top:4px;letter-spacing:1.5px;text-transform:uppercase;
+}
+.footer-card .sch{
+  font-size:.65rem;font-weight:500;color:var(--gray-light);
+  margin-top:6px;letter-spacing:.8px;
+}
+
+/* ====== BIG LETTER DIVIDER ====== */
+.divider-letter{
+  text-align:center;font-family:'Cormorant Garamond',serif;
+  color:var(--copper);font-size:1.5rem;line-height:1;
+  margin:6px 0 20px;font-style:italic;
+}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width:576px){
+  .hero{padding:36px 18px 32px;border-radius:4px}
+  .hero h1{font-size:1.7rem}
+  .kid{font-size:78px}
+  .j-node{font-size:8.5px}
+  .j-node .j-dot{width:40px;height:40px;font-size:17px}
+  .cup{font-size:90px}
+  .school-head{padding:10px 14px;gap:10px}
+  .school-head .crest{width:40px;height:40px}
+  .school-head .school-name{font-size:.78rem}
+  .watermark{background-size:85%}
+  .resource-btn{padding:16px 18px;gap:14px}
+  .resource-btn .res-icon{width:44px;height:44px;font-size:20px}
+  .card-soft{padding:22px 20px}
+  .sec-title h2{font-size:1.6rem}
+  .nav-bar{padding:10px 14px}
+  .nav-bar .btn{padding:9px 16px;font-size:.72rem}
+}
+</style>
+</head>
+<body>
+
+<!-- WATERMARK -->
+<div class="watermark" id="watermark"></div>
+
+<!-- PROGRESS -->
+<div class="top-progress"><div id="progressFill"></div></div>
+
+<!-- STAGES -->
+<div id="stages"></div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <button class="btn btn-outline-secondary" onclick="move(-1)">← Back</button>
+  <button class="btn btn-primary" onclick="move(1)" id="nextBtn">Next →</button>
+</div>
+
+<script>
+/* ============================================================
+   SCHOOL CREST (SVG)
+   ============================================================ */
+const CREST_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" fill="none">
+  <g stroke="#b67656" stroke-width="5" stroke-linecap="round">
+    <line x1="20" y1="14" x2="20" y2="26"/><line x1="32" y1="14" x2="32" y2="26"/>
+    <line x1="44" y1="14" x2="44" y2="26"/><line x1="56" y1="14" x2="56" y2="26"/>
+    <line x1="68" y1="14" x2="68" y2="26"/><line x1="80" y1="14" x2="80" y2="26"/>
+    <line x1="92" y1="14" x2="92" y2="26"/>
+  </g>
+  <path d="M14 30 H106 V78 C106 108 88 128 60 142 C32 128 14 108 14 78 Z"
+        stroke="#b67656" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <line x1="14" y1="44" x2="106" y2="44" stroke="#b67656" stroke-width="5"/>
+  <line x1="60" y1="44" x2="60" y2="78" stroke="#b67656" stroke-width="4"/>
+  <g stroke="#b67656" stroke-width="4">
+    <line x1="18" y1="70" x2="54" y2="48"/><line x1="18" y1="84" x2="54" y2="62"/>
+    <line x1="24" y1="96" x2="54" y2="78"/>
+  </g>
+  <circle cx="80" cy="60" r="7" stroke="#b67656" stroke-width="4" fill="none"/>
+  <line x1="80" y1="46" x2="80" y2="53" stroke="#b67656" stroke-width="4"/>
+  <line x1="74" y1="46" x2="74" y2="53" stroke="#b67656" stroke-width="3"/>
+  <line x1="86" y1="46" x2="86" y2="53" stroke="#b67656" stroke-width="3"/>
+  <line x1="80" y1="67" x2="80" y2="78" stroke="#b67656" stroke-width="4"/>
+  <path d="M26 82 C50 78 70 78 94 82" stroke="#b67656" stroke-width="4" fill="none"/>
+  <path d="M60 82 V135" stroke="#b67656" stroke-width="4"/>
+  <path d="M34 104 C50 96 70 96 86 104" stroke="#b67656" stroke-width="4" fill="none"/>
+  <path d="M24 120 C44 112 76 112 96 120" stroke="#b67656" stroke-width="4" fill="none"/>
+</svg>`;
+
+const CREST_URI = "data:image/svg+xml;utf8," + encodeURIComponent(CREST_SVG);
+
+/* ============================================================
+   SCHOOL SETTINGS
+   ============================================================ */
+const SCHOOL = {
+  nameEn: "AJYAL AL MAREFAAH INTERNATIONAL SCHOOL",
+  nameAr: "مدارس أجيال المعرفة العالمية",
+  est: "ESTABLISHED 1989",
+  motto: "English Language Department",
+  preparedBy: "Prepared by Mr. Ahmed Gomaa"
+};
+
+document.getElementById('watermark').style.backgroundImage = `url("${CREST_URI}")`;
+
+/* ============================================================
+   CATEGORIES — MATCHING THE OFFICIAL DRIVE FOLDERS
+   ============================================================ */
+const categories = [
+  {
+    name:"TeenEagle 1",
+    years:"Born 2014 – 2016+",
+    book:"Crenshaw",
+    film:"Luca (2021)",
+    img:"https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=800"
+  },
+  {
+    name:"TeenEagle 2",
+    years:"Born 2011 – 2013",
+    book:"Turtle Moon",
+    film:"The Jungle Book (2016)",
+    img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800"
+  },
+  {
+    name:"TeenEagle 3",
+    years:"Born 2008 – 2010",
+    book:"The Switch",
+    film:"Slumberland (2022)",
+    img:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800"
+  }
+];
+
+/* ============================================================
+   RESOURCE LINKS (Google Drive folders)
+   ============================================================ */
+const resourceLinks = [
+  {
+    title: "TeenEagle 1 — Crenshaw & Luca",
+    desc: "Complete folder: book, film, spelling list, and supporting materials",
+    url: "https://drive.google.com/drive/folders/1E8xTRfQ1CVAMZLBFiUH7NIhPscXlT0cd?usp=sharing",
+    icon: "📁"
+  },
+  {
+    title: "TeenEagle 2 — Turtle Moon & The Jungle Book",
+    desc: "Complete folder: book, film, spelling list, and supporting materials",
+    url: "https://drive.google.com/drive/folders/1iSM3Z8UDjdU4nChCDZxbgnQnKbeDk4M6?usp=sharing",
+    icon: "📁"
+  },
+  {
+    title: "TeenEagle 3 — The Switch & Slumberland",
+    desc: "Complete folder: book, film, spelling list, and supporting materials",
+    url: "https://drive.google.com/drive/folders/1eYRsOS9aYS7gAYqqmTpC2xFLqqJygJGo?usp=sharing",
+    icon: "📁"
+  },
+  {
+    title: "All Categories — Master Folder",
+    desc: "Overview of all TeenEagle categories and their materials",
+    url: "https://drive.google.com/drive/folders/1Wgs5lI3Hj2mpRSUxc2g-UGT07Mm26ouI?usp=sharing",
+    icon: "🗂️"
+  }
+];
+
+/* ============================================================
+   FAQS
+   ============================================================ */
+const faqs = [
+  { q:"Who can join TeenEagle?",
+    a:"Students aged 8 to 18 (Grades 2 to 12). Your category depends on your birth year, not your school grade." },
+  { q:"Do I need to be perfect in English?",
+    a:"No. TeenEagle is designed to help you improve. The book and film are chosen for your age group, and you prepare step by step." },
+  { q:"What is the online round?",
+    a:"An AI-proctored quiz of 80 questions in 60 minutes, based on your assigned book and film. You can take it from home or a certified test centre." },
+  { q:"What awards can I win?",
+    a:"Gold (90–100%), Silver (75–89.9%), Bronze (60–74.9%), and Honourable Mention (40–59.9%) certificates. Top performers qualify for Riyadh and the Global Finals." },
+  { q:"Where are the Global Finals?",
+    a:"In 2026, the Global Finals are held in Dubai (March 27–April 2), London (June 21–28), and New York (July)." },
+  { q:"How do I register?",
+    a:"Your school registers you. Ask your English teacher to sign up and mention TeenEagle. Registration is done through the official website: www.teeneagle.org" }
+];
+
+/* ============================================================
+   STAGES
+   ============================================================ */
+const stages = [
+
+  /* 0: HOOK */
+  {
+    id:0, label:"Start",
+    render:()=>`
+      <div class="hero">
+        <div class="school-head">
+          <div class="crest">${CREST_SVG}</div>
+          <div class="school-name">
+            ${SCHOOL.nameEn}
+            <span class="ar">${SCHOOL.nameAr}</span>
+            <span class="est">${SCHOOL.est}</span>
+          </div>
+        </div>
+        <div class="eyebrow">Season 2026</div>
+        <h1>TeenEagle English Olympiad</h1>
+        <p class="hero-sub">Your journey from zero to champion starts now</p>
+      </div>
+
+      <div class="kid-wrap">
+        <div class="kid" onclick="this.style.transform='scale(1.25) rotate(12deg)';setTimeout(()=>this.style.transform='',400)">🧑‍🎓</div>
+        <div class="speech" id="typewriter"></div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-glow btn-copper" onclick="move(1)">🚀 Start My Journey</button>
+      </div>
+    `,
+    after:()=>typeWriter("Hi! I'm just like you. I want to join the TeenEagle English Olympiad but I don't know where to begin... Can you help me?", "typewriter")
+  },
+
+  /* 1: WHAT IS TEENEAGLE */
+  {
+    id:1, label:"What?",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">The Concept</span>
+        <h2>What is TeenEagle?</h2>
+        <p>It is not a normal exam. It is an adventure.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">📖</div><h5>One Book</h5><p>Read one carefully chosen book for your age group.</p></div></div>
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">🎬</div><h5>One Film</h5><p>Watch one film connected to the book's theme.</p></div></div>
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">🌍</div><h5>A Global Stage</h5><p>Compete with students from more than 70 countries.</p></div></div>
+      </div>
+      <div class="card-soft mt-4" style="background:var(--copper-pale);border-color:var(--copper-3)">
+        <h5>💡 Did you know?</h5>
+        <p>Every year, the book and film are connected to a <strong>United Nations Sustainable Development Goal</strong> — so you learn English AND change the world.</p>
+      </div>
+    `, after:null
+  },
+
+  /* 2: CATEGORY */
+  {
+    id:2, label:"Category",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">Choose Your Path</span>
+        <h2>Find Your Category</h2>
+        <p>Your category depends on your birth year</p>
+        <div class="rule"></div>
+      </div>
+      <div class="row g-3" id="catRow">
+        ${categories.map((c,i)=>`
+          <div class="col-md-4">
+            <div class="cat-card" onclick="selectCat(this,${i})">
+              <div class="cat-img" style="background-image:url('${c.img}')">
+                <span class="cat-tier">${c.name}</span>
+              </div>
+              <div class="cat-body">
+                <h6>${c.name}</h6>
+                <div class="years">${c.years}</div>
+                <div class="meta-row">
+                  <span class="lbl">Book</span>
+                  <span class="val">${c.book}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="lbl">Film</span>
+                  <span class="val">${c.film}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div id="catDetail" class="mt-4"></div>
+    `, after:null
+  },
+
+  /* 3: RESOURCES */
+  {
+    id:3, label:"Resources",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">Official Materials</span>
+        <h2>Your Resources</h2>
+        <p>Click any button to open the folder directly</p>
+        <div class="rule"></div>
+      </div>
+
+      ${resourceLinks.map(r=>`
+        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="resource-btn">
+          <div class="res-icon">${r.icon}</div>
+          <div class="res-text">
+            <h5>${r.title}</h5>
+            <p>${r.desc}</p>
+          </div>
+          <div class="res-arrow">→</div>
+        </a>
+      `).join('')}
+
+      <div class="card-soft mt-3" style="background:var(--copper-pale);border-color:var(--copper-3)">
+        <h5>💡 Tip</h5>
+        <p>All folders open in a new tab. Bookmark the one for your category and start preparing today.</p>
+      </div>
+    `, after:null
+  },
+
+  /* 4: MAP */
+  {
+    id:4, label:"Map",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">The Road</span>
+        <h2>Your Journey</h2>
+        <p>From your school to the world stage</p>
+        <div class="rule"></div>
+      </div>
+      <div class="journey-map">
+        ${["🏠","📖","💻","🏙️","🌍"].map((icon,i)=>`
+          <div class="j-node ${i===0?'on':''}">
+            <div class="j-dot">${icon}</div>
+            ${["Start","Prepare","Online","Riyadh","Global"][i]}
+          </div>
+        `).join('')}
+      </div>
+      <div class="row g-3 mt-3">
+        <div class="col-md-6">
+          <div class="card-soft">
+            <h5>🖥️ Online Qualifier</h5>
+            <p>An AI-proctored online quiz about your book and film. Multiple-choice, True/False, and fill-in-the-blank. <strong>80 questions in 60 minutes</strong>.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card-soft">
+            <h5>🏙️ Regional Round — Riyadh</h5>
+            <p>A face-to-face event with four challenges: <strong>Knowledge Quiz, Spelling Bee, Writing, and Speaking</strong>. Top winners qualify for Globals.</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <div class="card-soft" style="background:#f0f7f4;border-color:#bfe0d0">
+          <h5>🏆 Global Finals</h5>
+          <p>Students from over 70 countries compete in <strong>Dubai, London, or New York</strong>. An 8-day trip full of competitions, friendships, and memories.</p>
+        </div>
+      </div>
+    `, after:null
+  },
+
+  /* 5: PREPARE */
+  {
+    id:5, label:"Prepare",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">Step One</span>
+        <h2>Prepare</h2>
+        <p>Read. Watch. Learn.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">📅</div><h5>Read Daily</h5><p>Read a few pages every day. Write down new words in a notebook.</p></div></div>
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">🎧</div><h5>Watch with Subtitles</h5><p>Watch the film with English subtitles. Listen carefully to pronunciation.</p></div></div>
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">✍️</div><h5>Practice Writing</h5><p>Write a short summary of each chapter. Practice spelling new words.</p></div></div>
+      </div>
+      <div class="card-soft mt-4" style="background:var(--copper-pale);border-color:var(--copper-3)">
+        <h5>🎁 What do you get?</h5>
+        <p>A strong understanding of the story, improved vocabulary, and <strong>confidence</strong> to face the quiz.</p>
+      </div>
+    `, after:null
+  },
+
+  /* 6: ONLINE */
+  {
+    id:6, label:"Online",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">Step Two</span>
+        <h2>Online Round</h2>
+        <p>At home or at school — the first real challenge</p>
+        <div class="rule"></div>
+      </div>
+      <div class="card-soft mb-3">
+        <h5>📝 What is the exam like?</h5>
+        <p style="margin-bottom:8px">✅ <strong>80 questions</strong> in <strong>60 minutes</strong></p>
+        <p style="margin-bottom:8px">✅ Multiple-choice, True/False, and fill-in-the-blank</p>
+        <p>✅ All questions come from <strong>your book and film</strong></p>
+      </div>
+      <div class="card-soft mb-3" style="background:#f5f9ff;border-color:#c9dcf5">
+        <h5>🎮 Warm-up Question</h5>
+        <p style="margin-bottom:14px">Which award do you get if you score <strong>90–100%</strong>?</p>
+        <button class="quiz-opt" onclick="answerQuiz(this,false)">🥈 Silver Medal</button>
+        <button class="quiz-opt" onclick="answerQuiz(this,true)">🥇 Gold Medal</button>
+        <button class="quiz-opt" onclick="answerQuiz(this,false)">🥉 Bronze Medal</button>
+        <div class="quiz-feedback" id="quizFb"></div>
+      </div>
+      <div class="card-soft" style="background:var(--cream-2);border-color:var(--line)">
+        <h5>🏅 Awards & Certificates</h5>
+        <p style="margin-bottom:8px">🥇 <strong>90–100%</strong> — Gold Medal Certificate</p>
+        <p style="margin-bottom:8px">🥈 <strong>75–89.9%</strong> — Silver Medal Certificate</p>
+        <p style="margin-bottom:8px">🥉 <strong>60–74.9%</strong> — Bronze Medal Certificate</p>
+        <p>📜 <strong>40–59.9%</strong> — Honourable Mention Certificate</p>
+      </div>
+      <div class="text-center mt-4">
+        <div class="card-soft" style="background:#f0f7f4;border-color:#bfe0d0">
+          <h5>🚀 Winners go to Riyadh</h5>
+          <p>Top performers qualify for the Regional Round in Riyadh — a face-to-face competition.</p>
+        </div>
+      </div>
+    `, after:null
+  },
+
+  /* 7: RIYADH */
+  {
+    id:7, label:"Riyadh",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">Step Three</span>
+        <h2>Regional Round — Riyadh</h2>
+        <p>Face to face. Heart to heart. Skill to skill.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="card-soft mb-3">
+        <h5>🎯 The Four Challenges</h5>
+        <div class="bar mt-3"><div style="width:20%;background:var(--navy)">🧠 Knowledge Quiz 20%</div></div>
+        <div class="bar"><div style="width:25%;background:var(--green)">🔤 Spelling Bee 25%</div></div>
+        <div class="bar"><div style="width:25%;background:var(--copper)">✍️ Writing 25%</div></div>
+        <div class="bar"><div style="width:30%;background:var(--navy-3)">🎤 Speaking 30%</div></div>
+      </div>
+      <div class="card-soft" style="background:var(--copper-pale);border-color:var(--copper-3)">
+        <h5>💪 How to prepare?</h5>
+        <p>Practice spelling aloud. Write short essays. Speak in front of your family or friends. The more you practice, the more confident you become.</p>
+      </div>
+    `, after:null
+  },
+
+  /* 8: GLOBAL */
+  {
+    id:8, label:"World",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">Step Four</span>
+        <h2>Global Finals</h2>
+        <p>Meet the world. Show your English. Make memories.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">🇦🇪</div><h5>Dubai</h5><p>27 March – 2 April 2026</p></div></div>
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">🇬🇧</div><h5>London</h5><p>21 – 28 June 2026</p></div></div>
+        <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">🇺🇸</div><h5>New York</h5><p>July 2026</p></div></div>
+      </div>
+      <div class="card-soft mt-4" style="background:var(--cream-2);border-color:var(--line)">
+        <h5>🏆 What happens at the Global Finals?</h5>
+        <p>An <strong>8-day trip</strong> with four competitions: Persuasive Speaking, Writing Challenge, Knowledge Quiz, and Spelling Bee — plus optional Short Film and Talent Show competitions. You will meet students from over 70 countries.</p>
+      </div>
+    `, after:null
+  },
+
+  /* 9: FAQ */
+  {
+    id:9, label:"FAQ",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">Need Answers</span>
+        <h2>Questions We Hear Often</h2>
+        <p>Everything you need to know before you start</p>
+        <div class="rule"></div>
+      </div>
+      ${faqs.map((f,i)=>`
+        <div class="faq-item" id="faq${i}">
+          <div class="faq-q" onclick="toggleFaq(${i})">
+            <span>${f.q}</span><span class="plus">+</span>
+          </div>
+          <div class="faq-a">${f.a}</div>
+        </div>
+      `).join('')}
+    `, after:null
+  },
+
+  /* 10: WHY JOIN */
+  {
+    id:10, label:"Why?",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">The Value</span>
+        <h2>Why Join TeenEagle?</h2>
+        <p>More than a competition — it is a life experience</p>
+        <div class="rule"></div>
+      </div>
+      <div class="row g-3">
+        ${[
+          ["🗣️","Better English","Speaking, writing, reading, and listening — all improve."],
+          ["🧠","Critical Thinking","You learn to analyze, debate, and solve problems."],
+          ["🤝","Friends Around the World","Meet students from over 70 countries."],
+          ["🏆","Medals & Certificates","Gold, Silver, Bronze — plus participation certificates."],
+          ["✈️","Travel & Adventure","Dubai, London, New York — an 8-day international trip."],
+          ["💪","Confidence","You discover you can do more than you ever imagined."]
+        ].map(([icon,title,desc])=>`
+          <div class="col-md-4"><div class="card-soft text-center"><div class="icon-big">${icon}</div><h5>${title}</h5><p>${desc}</p></div></div>
+        `).join('')}
+      </div>
+    `, after:null
+  },
+
+  /* 11: HOW TO JOIN */
+  {
+    id:11, label:"Join",
+    render:()=>`
+      <div class="sec-title">
+        <span class="kicker">Get Started</span>
+        <h2>How to Join?</h2>
+        <p>Three easy steps. Your journey starts today.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="card-soft text-center" style="border-top:3px solid var(--navy)"><div class="icon-big">1️⃣</div><h5>Find Your Category</h5><p>Check your birth year and know your book and film.</p></div></div>
+        <div class="col-md-4"><div class="card-soft text-center" style="border-top:3px solid var(--copper)"><div class="icon-big">2️⃣</div><h5>Read & Watch</h5><p>Start preparing with your book and film today.</p></div></div>
+        <div class="col-md-4"><div class="card-soft text-center" style="border-top:3px solid var(--green)"><div class="icon-big">3️⃣</div><h5>Ask Your Teacher</h5><p>Tell your teacher: <strong>"I want to join TeenEagle!"</strong></p></div></div>
+      </div>
+      <div class="text-center mt-4">
+        <div class="card-soft" style="background:var(--copper-pale);border-color:var(--copper-3)">
+          <h5>🌟 Remember</h5>
+          <p>Every champion started with one small step. Your step is <strong>today</strong>.</p>
+        </div>
+      </div>
+    `, after:null
+  },
+
+  /* 12: CHAMPION */
+  {
+    id:12, label:"Champion",
+    render:()=>`
+      <div class="hero" style="background:linear-gradient(135deg, #0f1c35 0%, #1a2d4d 60%, #b67656 200%);">
+        <div class="eyebrow" style="border-color:rgba(255,255,255,.4);color:#fff">Chapter Complete</div>
+        <h1>You Made It</h1>
+        <p class="hero-sub" style="color:rgba(255,255,255,.78)">From a curious student to a global champion</p>
+      </div>
+
+      <div class="champion-box">
+        <div id="cup" class="cup">🏆</div>
+        <h2>You Are the Champion</h2>
+        <p>You completed the full TeenEagle journey — from Start to Global Finals. You are ready to raise the cup.</p>
+        <button class="btn btn-glow btn-copper" onclick="liftCup()">🏆 Raise the Cup</button>
+      </div>
+
+      <div class="footer-block">
+        <div class="footer-card">
+          <div class="prepared">${SCHOOL.preparedBy}</div>
+          <div class="dept">${SCHOOL.motto}</div>
+          <div class="sch">${SCHOOL.nameEn} • ${SCHOOL.est}</div>
+        </div>
+      </div>
+    `, after:null
+  }
+];
+
+/* ============================================================
+   STATE & NAV
+   ============================================================ */
+let current = 0;
+const stagesContainer = document.getElementById('stages');
+const progressFill = document.getElementById('progressFill');
+const nextBtn = document.getElementById('nextBtn');
+
+function renderStage(index){
+  stagesContainer.innerHTML = `<div class="stage active">${stages[index].render()}</div>`;
+  progressFill.style.width = ((index)/(stages.length-1))*100 + "%";
+  nextBtn.textContent = index === stages.length-1 ? "↺ Start Again" : "Next →";
+  if(stages[index].after) stages[index].after();
+}
+
+function move(dir){
+  let next = current + dir;
+  if(next < 0) next = 0;
+  if(next >= stages.length) next = 0;
+  current = next;
+  renderStage(current);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============================================================
+   TYPEWRITER
+   ============================================================ */
+function typeWriter(text, elementId){
+  const el = document.getElementById(elementId);
+  if(!el) return;
+  el.textContent = "";
+  let i = 0;
+  const speed = 32;
+  (function type(){
+    if(i < text.length){
+      el.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  })();
+}
+
+/* ============================================================
+   CATEGORY SELECT
+   ============================================================ */
+function selectCat(el, idx){
+  document.querySelectorAll('.cat-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  const c = categories[idx];
+  document.getElementById('catDetail').innerHTML = `
+    <div class="card-soft" style="background:var(--copper-pale);border-color:var(--copper)">
+      <h5>🎉 You selected: ${c.name}</h5>
+      <p style="margin-bottom:6px"><strong>Birth years:</strong> ${c.years}</p>
+      <p style="margin-bottom:6px"><strong>📖 Book:</strong> ${c.book}</p>
+      <p><strong>🎬 Film:</strong> ${c.film}</p>
+    </div>
+  `;
+}
+
+/* ============================================================
+   MINI QUIZ
+   ============================================================ */
+function answerQuiz(btn, correct){
+  document.querySelectorAll('.quiz-opt').forEach(b=>{ b.disabled = true; });
+  const fb = document.getElementById('quizFb');
+  if(correct){
+    btn.classList.add('correct');
+    fb.style.color = 'var(--green)';
+    fb.innerHTML = '🎉 Correct! Gold Medal is for 90–100%.';
+  } else {
+    btn.classList.add('wrong');
+    fb.style.color = 'var(--red)';
+    fb.innerHTML = '❌ Not quite. The correct answer is 🥇 Gold Medal (90–100%).';
+  }
+}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+function toggleFaq(idx){
+  document.getElementById('faq'+idx).classList.toggle('open');
+}
+
+/* ============================================================
+   LIFT THE CUP
+   ============================================================ */
+function liftCup(){
+  const cup = document.getElementById('cup');
+  if(!cup) return;
+  cup.classList.add('lift');
+
+  const palette = ['#b67656','#c98a67','#e0b394','#0f1c35','#1a2d4d','#1f6f54','#faf7f2'];
+
+  for(let k=0; k<130; k++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.background = palette[Math.floor(Math.random()*palette.length)];
+    c.style.animationDelay = Math.random()*0.7 + 's';
+    c.style.animationDuration = (1.6 + Math.random()*1.6) + 's';
+    if(Math.random() > 0.5){
+      c.style.width = '8px';
+      c.style.height = '14px';
+    }
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 3800);
+  }
+}
+
+/* INIT */
+renderStage(0);
+</script>
+</body>
+</html>
